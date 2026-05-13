@@ -1,17 +1,23 @@
+"use client";
 import { useState } from "react";
-import styles from "./DestinationPage.module.css";
+import styles from "./AddWishlistItem.module.css";
 
 export const AddWishlistItem = ({ onAddWishlistItem }) => {
   const [thumbnail, setThumbnail] = useState("/destination/image-europa.png");
   const [name, setName] = useState("");
 
   const onAddItemPressed = () => {
+    if (!name.trim()) {
+      alert("Please enter a planet name.");
+      return;
+    }
+
     onAddWishlistItem({
       name,
       thumbnail,
     });
+
     setName("");
-    setThumbnail("");
   };
 
   return (

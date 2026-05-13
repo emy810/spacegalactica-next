@@ -1,4 +1,4 @@
-import styles from "./DestinationPage.module.css";
+import styles from "./PlanetCard.module.css";
 
 export const PlanetCard = ({
   name,

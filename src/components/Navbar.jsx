@@ -1,13 +1,16 @@
-import classNames from "classnames";
-import { useLocation } from "react-router-dom";
-import { Link } from "react-router-dom";
-import { Planet } from "../icons/Planet";
-import { Badge } from "./Badge";
-import styles from "./Navbar.module.css";
-import { NavItem } from "./NavItem";
-import { NAV_LINKS } from "../constants/navLinks";
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useContext } from "react";
-import { WishlistContext } from "../contexts/WishlistContext";
+
+import styles from "./Navbar.module.css";
+import NavItem from "@/components/NavItem";
+import Badge from "@/components/Badge";
+import Planet from "@/components/icons/Planet";
+import { NAV_LINKS } from "@/constants/navLinks";
+import { WishlistContext } from "@/contexts/WishlistContext";
+
 const navbarItems = [
   {
     title: "About Us",
@@ -23,8 +26,8 @@ const navbarItems = [
   },
 ];
 
-export const Navbar = () => {
-  const currentPath = useLocation().pathname;
+export default function Navbar() {
+  const currentPath = usePathname();
   const { WishlistCount } = useContext(WishlistContext);
 
   return (
@@ -57,4 +60,4 @@ export const Navbar = () => {
       </nav>
     </header>
   );
-};
+}

@@ -1,13 +1,11 @@
-import { useLocation, Link } from "react-router-dom";
+import Link from "next/link";
 import styles from "./Footer.module.css";
-import { NAV_LINKS } from "../../../hyf-assignment-template/courses/frontend/react/space-galactica-app/src/constants/navLinks";
-import { SocialMediaItem } from "../../../hyf-assignment-template/courses/frontend/react/space-galactica-app/src/components/SocialMediaItem.jsx";
+import { NAV_LINKS } from "@/constants/navLinks";
+import SocialMediaItem from "@/components/SocialMediaItem";
 
-export const Footer = () => {
-  const { pathname } = useLocation();
-
+export default function Footer() {
   return (
-    <footer className={pathname !== "/" ? styles.footer : styles.hidden}>
+    <footer className={styles.footer}>
       <div className={styles.footerDescription}>
         <h3>Galactica</h3>
         <p>
@@ -22,7 +20,7 @@ export const Footer = () => {
         <ul>
           {NAV_LINKS.map((item) => (
             <li key={item.link}>
-              <Link to={item.link}>{item.title}</Link>
+              <Link href={item.link}>{item.title}</Link>
             </li>
           ))}
         </ul>
@@ -34,22 +32,22 @@ export const Footer = () => {
           <SocialMediaItem
             url="https://facebook.com"
             title="Facebook"
-            icon="public/socialmedia/facebook.png"
+            icon="facebook.png"
           />
           <SocialMediaItem
             url="https://instagram.com"
             title="Instagram"
-            icon="public/socialmedia/instagram.png"
+            icon="instagram.png"
           />
           <SocialMediaItem
             url="https://tiktok.com"
             title="Tiktok"
-            icon="public/socialmedia/tiktok.png"
+            icon="tiktok.png"
           />
           <SocialMediaItem
             url="https://linkedin.com"
             title="LinkedIn"
-            icon="public/socialmedia/linkedin.png"
+            icon="linkedin.png"
           />
 
           {/*<li>
@@ -59,4 +57,4 @@ export const Footer = () => {
       </div>
     </footer>
   );
-};
+}
